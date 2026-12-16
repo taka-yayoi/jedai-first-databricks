@@ -3,7 +3,7 @@
 JEDAI (Japan Enduser Group | Databricks Innovation) のもくもく会「はじめてのDatabricks」で使う教材です。すべて Databricks Free Edition で進められます。
 
 - イベントページ: [はじめてのDatabricksもくもく会 2027 新春](https://jedai.connpass.com/event/416462/)
-- 前回 (2026 夏) の教材は、タグ `2026-summer` に残しています
+- 前回 (2026 夏) の教材は、ブランチ [`2026-summer`](https://github.com/taka-yayoi/jedai-first-databricks/tree/2026-summer) に残しています
 
 ## 進め方
 
