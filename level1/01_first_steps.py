@@ -8,7 +8,8 @@
 # MAGIC
 # MAGIC 1. 右上のコンピュートで「Serverless」を選ぶ
 # MAGIC 2. 上から順にセルを実行する(セル左上の実行ボタン、または Shift+Enter)
-# MAGIC 3. 詰まったら運営に質問するか、Genie Code(画面右上のアシスタント)に聞く
+# MAGIC 3. 詰まったら運営に質問するか、画面右上の Genie Code に聞く
+# MAGIC 4. 最後のステップ6で、Genie Code にノートブックを1本作ってもらう
 # MAGIC
 # MAGIC 参考記事: [はじめてのDatabricks](https://qiita.com/taka_yayoi/items/8dc72d083edb879a5e5d)
 
@@ -157,6 +158,29 @@ display(spark.table("workspace.default.orders_199807"))
 # COMMAND ----------
 
 # MAGIC %md
+# MAGIC ## ステップ6: Genie Code にノートブックを作ってもらう
+# MAGIC
+# MAGIC ここまでは、用意されたセルを自分で実行しました。最後に、同じデータを使ったノートブックを Genie Code に作ってもらいます。Genie Code は、日本語で頼んだ作業をコードの作成から実行まで進める機能です。
+# MAGIC
+# MAGIC 1. 画面右上の Genie Code のアイコンをクリックする (画面の右側に Genie Code のペインが開きます)
+# MAGIC 2. 入力欄に、下の依頼文を貼り付けて Enter キーで送る (入力欄の中で改行するときは Shift+Enter)
+# MAGIC 3. ノートブックが作られたら、内容を確かめて「すべて承認」を押す
+# MAGIC 4. セルが実行されていない場合は、返答の下に出る「セルを実行して結果を確認する」を押す
+# MAGIC
+# MAGIC ```
+# MAGIC samples.tpch.ordersテーブルを対象に、以下の仕様でノートブックを作成してください。
+# MAGIC - o_orderdateを月単位に丸め、o_totalpriceの合計を月ごとに集計する
+# MAGIC - 集計はPySparkで書き、集計結果のDataFrameも表示する
+# MAGIC - x軸を年月、y軸を受注金額合計とした折れ線グラフを描く
+# MAGIC ```
+# MAGIC
+# MAGIC 作られたノートブックを開いて、上から読んでみてください。分からないセルがあれば、同じチャットで「集計のセルは何をしているのか説明して」のように聞けます。
+# MAGIC
+# MAGIC 1つ確かめてほしいことがあります。グラフの最後の月だけ、金額が急に下がっているはずです。受注が減ったのではなく、サンプルデータが1998年8月2日までしかないためです。Genie Code が作ったものが動くことと、結果を正しく読めることは別です。結果を読んで判断するのは人の仕事として残ります。
+
+# COMMAND ----------
+
+# MAGIC %md
 # MAGIC ## まとめと次のステップ
 # MAGIC
 # MAGIC おつかれさまでした。ここまでで以下ができるようになりました。
@@ -165,8 +189,9 @@ display(spark.table("workspace.default.orders_199807"))
 # MAGIC - `samples` のデータをSQLでクエリする
 # MAGIC - ワンクリックで可視化する
 # MAGIC - データを加工して自分のテーブルに保存する
+# MAGIC - Genie Code にノートブックを作ってもらい、中身を読む
 # MAGIC
 # MAGIC 次に進みたい方へ:
 # MAGIC
-# MAGIC - レベル2で、Genie Code(AI支援)を使った分析を体験できます
-# MAGIC - 会のあとの学習ロードマップは [Databricks初心者のための完全学習ガイド](https://qiita.com/taka_yayoi/items/1fe076a0f87a7442d39a) が便利です
+# MAGIC - レベル2で、Genie Code と Genie を使った分析を体験できます
+# MAGIC - 会のあとの学習の進め方は [【2027年版】Databricks初心者のための学習ガイド](https://qiita.com/taka_yayoi/items/81b6578681e0e02c139a) にまとめています
