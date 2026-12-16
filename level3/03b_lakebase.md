@@ -1,11 +1,13 @@
-# レベル3b: Lakebase と Lakebase Search を触ってみる
+# レベル3b: Lakebase Search でベクトル検索とキーワード検索を試す
 
 Lakebase は、Databricks の中で使える PostgreSQL のデータベースです。分析用のレイクハウスとは別に、アプリや AI エージェントが読み書きするデータを置く場所として使います。使っていない間は計算資源が止まるので、待機中の費用がかかりません。
 
+Lakebase Search (ベータ版) は、この Lakebase に検索の機能を足す新しい機能です。意味の近さで探すベクトル検索と、単語の一致で探すキーワード検索を、PostgreSQL の SQL から使えます。
+
 ここでは、次の順に進めます。
 
-1. Lakebase のプロジェクトを開き、SQL を実行する
-2. Lakebase Search (ベータ版) を有効にして、ベクトル検索とキーワード検索を試す
+1. Lakebase のプロジェクトを開き、SQL を実行する (準備)
+2. Lakebase Search を有効にして、ベクトル検索とキーワード検索を試す
 3. 2つの検索を組み合わせるハイブリッド検索を試す
 
 参考記事: [Lakebase Search (ベータ) を試してみた: Databricks AI Searchとどう使い分けるのか](https://qiita.com/taka_yayoi/items/95a510bfda30d24a7d43)
@@ -39,6 +41,8 @@ INSERT INTO memo (name) VALUES ('JEDAI'), ('Databricks'), ('Lakebase');
 SELECT * FROM memo;
 ```
 
+複数の SQL をまとめて実行すると、結果は SQL ごとのタブ (`1: CREATE`、`2: INSERT 3`、`3: SELECT 3`) に分かれて表示されます。最後のタブを開くと、`SELECT` の結果が見られます。
+
 ここで動いているのは Spark SQL ではなく PostgreSQL です。`serial` や `timestamptz` は PostgreSQL の型です。
 
 しばらく使っていないプロジェクトでは、最初の1回だけ実行に数秒かかります。止まっていた計算資源が起動するためです。
@@ -64,7 +68,7 @@ SELECT extname, extversion FROM pg_extension
 WHERE extname IN ('lakebase_vector', 'lakebase_text', 'vector');
 ```
 
-3行が返れば、拡張機能が入っています。
+最後の `SELECT` のタブに3行が返れば、拡張機能が入っています。
 
 | 拡張機能 | 役割 |
 | --- | --- |
@@ -118,8 +122,9 @@ LIMIT 5;
 
 **見ておきたいところ**
 
-- キーワード検索は、`LIMIT 5` を指定しても「database」を含む1件しか返らない。一致しない行は結果に出ない
-- スコアはマイナスの値で返る。値が小さいほど、質問との関係が強い
+- ベクトル検索では、`[0.1, 0.2, 0.3]` と同じベクトルを持つ `id = 1` の距離が 0 になり、一番上に来る
+- キーワード検索のスコアはマイナスの値で返る。値が小さいほど、質問との関係が強い
+- 「database」を含む `id = 1` だけがマイナスのスコア (-0.98 前後) になり、含まない行のスコアは `-0` になる
 
 ## 6. ハイブリッド検索を試す
 
@@ -154,7 +159,7 @@ ORDER BY rrf_score DESC, d.id
 LIMIT 10;
 ```
 
-両方の検索で1位だった `id = 1` の点が、ほかの2件より大きくなります。
+両方の検索で1位だった `id = 1` の点が一番大きくなり、一番上に来ます。
 
 ## 7. 日本語の文章で気をつけること
 
@@ -165,6 +170,38 @@ SELECT to_tsvector('english', 'LakebaseはDatabricksが提供するマネージ�
 ```
 
 文全体が1つの単語として扱われます。日本語でキーワード検索を使うには、インデックスを作る前に、文章を単語に分ける処理が必要です。詳しくは参考記事を見てください。
+
+## うまくいかないとき
+
+長い間使っていなかったプロジェクトでは、SQL Editor の上部のコンピュートが「No computes」のままで、「primary」を選べないことがあります。ブランチが自動でアーカイブされたときに、コンピュートが無効になっているためです。
+
+この場合は、ワークスペースのノートブックで次のコードを実行すると、コンピュートを有効に戻せます。`my-project` の部分は、Settings の「Resource name」に出ている自分のプロジェクトの名前に置き換えてください。
+
+```python
+from databricks.sdk import WorkspaceClient
+from databricks.sdk.service import postgres as pg
+
+w = WorkspaceClient()
+name = "projects/my-project/branches/production/endpoints/primary"
+
+# 無効になっているかを確かめます。disabled=True なら無効です
+print(w.postgres.get_endpoint(name=name).status.disabled)
+
+# 有効に戻します
+w.postgres.update_endpoint(
+    name=name,
+    endpoint=pg.Endpoint(
+        name=name,
+        spec=pg.EndpointSpec(
+            endpoint_type=pg.EndpointType.ENDPOINT_TYPE_READ_WRITE,
+            disabled=False,
+        ),
+    ),
+    update_mask=pg.FieldMask(field_mask=["spec.disabled"]),
+).wait()
+```
+
+実行したあとで SQL Editor を開き直すと、「primary」が選ばれた状態になります。
 
 ## Databricks AI Search との使い分け
 

@@ -68,7 +68,7 @@ Free Edition に最初から入っている `samples` カタログのデータ�
 興味のあるものを1つ選んでください。3つは独立しています。
 
 - `03a_genie_subagents.md` Genie エージェントにサブエージェントを紐づけて、領域をまたぐ質問に答えさせる (ベータ版)
-- `03b_lakebase.md` Lakebase で PostgreSQL を使い、Lakebase Search でベクトル検索とキーワード検索を試す (ベータ版)
+- `03b_lakebase.md` Lakebase Search で、ベクトル検索、キーワード検索、ハイブリッド検索を試す (ベータ版)
 - `03c_mlflow_trace_eval` MLflow のトレースと評価で、生成AIアプリの品質を確かめる
 
 ### extra: 発展
