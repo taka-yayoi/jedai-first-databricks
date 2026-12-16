@@ -1,4 +1,4 @@
-# レベル3a: Lakeflow Designerでノーコードでパイプラインを作る
+# 発展: Lakeflow Designerでノーコードでパイプラインを作る
 
 Lakeflow Designer は、ドラッグ&ドロップのキャンバスと自然言語で、コードを書かずにデータ変換を組める新しいETL機能です。Free Editionでデフォルト有効になっています。作ったワークフローはUnity Catalogでガバナンスされ、Lakeflow Jobsでスケジュール実行できます。
 
@@ -53,7 +53,7 @@ Designerの中からGenie Codeを使うと、自然言語で変換を追加・�
 
 ## コードで書きたい場合(発展)
 
-現時点では、Designerが内部で生成するコードをDesignerのUIから直接確認することはできません。コードでパイプラインを書きたい経験者は、同じ処理をSDP(Spark宣言型パイプライン)で書いた `03a_lakeflow_pipeline_code.py` を参照してください。Designerのノーコード操作と、コードで書いた場合の対応イメージをつかめます。
+現時点では、Designerが内部で生成するコードをDesignerのUIから直接確認することはできません。コードでパイプラインを書きたい経験者は、同じ処理をSDP(Spark宣言型パイプライン)で書いた `lakeflow_pipeline_code.py` を参照してください。Designerのノーコード操作と、コードで書いた場合の対応イメージをつかめます。
 
 ## デモで見せたいポイント
 

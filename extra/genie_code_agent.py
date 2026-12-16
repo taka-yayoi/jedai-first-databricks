@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # レベル3b: Genie Codeで自動化を試す
+# MAGIC # 発展: Genie Code にまとめて作業を頼む
 # MAGIC
 # MAGIC Genie Codeは、コードを書く相棒というより、複数ステップのデータ作業を自分で計画・実行する「エージェント」です。パイプライン構築、デバッグ、ダッシュボード作成などをまとめて任せられます。
 # MAGIC
@@ -46,6 +46,6 @@
 # MAGIC - Genie Codeが「計画 → コード生成 → 実行 → 検証」をどう進めるか
 # MAGIC - 途中で人間が確認・修正できる箇所(humanがコントロールを握る設計)
 # MAGIC - レベル2で自分が手で書いたPySparkと、Genie Codeの生成コードの違い
-# MAGIC - レベル3aで手作業で組んだパイプラインを、Agentがどこまで自動で再現できるか
+# MAGIC - Lakeflow Designer で手作業で組んだパイプラインを、Agentがどこまで自動で再現できるか
 # MAGIC
 # MAGIC 生成されたコードは必ず中身を確認してから採用してください。エージェントはスクリプトを大きく書き換えることがあるので、Git連携などのバージョン管理と相性がよいです。

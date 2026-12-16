@@ -1,6 +1,6 @@
-# レベル3a(発展): コードでパイプラインを書く版
+# 発展: コードでパイプラインを書く版
 #
-# このレベルのメイン題材はノーコードの Lakeflow Designer です(03a_lakeflow_designer.md)。
+# このレベルのメイン題材はノーコードの Lakeflow Designer です(lakeflow_designer.md)。
 # このファイルは「コードで書きたい経験者向けの発展」です。Designerが裏側で生成するのと
 # 同種のパイプラインを、Spark宣言型パイプライン(SDP・旧Delta Live Tables)のコードで
 # 書いたものです。Designerと見比べると、ノーコードとコードの対応が見えてきます。

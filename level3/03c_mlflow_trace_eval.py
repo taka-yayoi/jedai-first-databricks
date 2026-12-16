@@ -26,7 +26,7 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install --upgrade "mlflow[databricks]>=3.1.0" openai
+# MAGIC %pip install -q --upgrade "mlflow[databricks]>=3.1.0" openai
 # MAGIC dbutils.library.restartPython()
 
 # COMMAND ----------
@@ -149,7 +149,7 @@ answer("支払い方法には何がありますか?")
 # MAGIC | `Guidelines` (polite) | 回答が丁寧語で書かれているか | 自分で書いた基準で LLM が判定する |
 # MAGIC | `is_short` | 回答が200文字以内か | Python のコードで判定する |
 # MAGIC
-# MAGIC Free Edition はモデルを呼び出せる回数の上限が小さいので、1件ずつ順番に実行する設定にしています。終わるまで1〜2分かかります。
+# MAGIC Free Edition はモデルを呼び出せる回数の上限が小さいので、1件ずつ順番に実行する設定にしています。終わるまで30秒ほどかかります。
 
 # COMMAND ----------
 
@@ -201,7 +201,7 @@ results = mlflow.genai.evaluate(
 # MAGIC %md
 # MAGIC ## ステップ6: 評価の結果を読む
 # MAGIC
-# MAGIC 上のセルの出力に、評価結果へのリンクが出ます。リンクを開くと、質問ごとに3つのスコアラーの判定が並びます。
+# MAGIC 上のセルの出力の最後に「View evaluation results in MLflow」というボタンが出ます。ボタンを押すと、エクスペリメントの「評価ラン」の画面が開き、質問ごとに3つのスコアラーの判定が並びます。`Correctness` の列は、画面では「正確性」と表示されます。
 # MAGIC
 # MAGIC **画面で確かめる**
 # MAGIC
@@ -219,7 +219,7 @@ results = mlflow.genai.evaluate(
 # MAGIC
 # MAGIC 1. ステップ2の `answer` のシステムプロンプトを書き換える (例: 「資料に書かれていないことは、分からないと答えてください」を足す)
 # MAGIC 2. ステップ2のセルと、ステップ5のセルをもう一度実行する
-# MAGIC 3. エクスペリメントの画面で、直す前と直した後の評価を並べて比べる
+# MAGIC 3. エクスペリメントの「評価ラン」の画面で、直す前と直した後のランを並べて比べる
 # MAGIC
 # MAGIC プロンプトを直すたびに同じ評価データで測り直すと、直したことで良くなったのか、別の質問で悪くなったのかが分かります。
 
@@ -235,4 +235,5 @@ results = mlflow.genai.evaluate(
 # MAGIC
 # MAGIC 次に読むもの:
 # MAGIC
-# MAGIC - [「作って終わり」を卒業する: Databricks Free EditionでLLMOpsを1周する](https://qiita.com/taka_yayoi/items/7df29c4c809b469a6865)
+# MAGIC - [Databricks Free EditionだけでLLMOpsのコアループを1周する](https://qiita.com/taka_yayoi/items/dbea1db0e651b9773d35)
+# MAGIC - [LLM ジャッジを本番で使う前に、私が確認している5つのこと](https://qiita.com/taka_yayoi/items/5b3a0a0af91a2cf8ee47)

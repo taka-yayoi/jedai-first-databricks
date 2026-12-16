@@ -7,7 +7,7 @@
 # MAGIC 進め方:
 # MAGIC
 # MAGIC 1. 右上のコンピュートで「Serverless」を選ぶ
-# MAGIC 2. 上から順にセルを実行する(セル左上の実行ボタン、または Shift+Enter)
+# MAGIC 2. 上から順にセルを実行する (セル左上の実行ボタン、または Shift+Enter)
 # MAGIC 3. 詰まったら運営に質問するか、画面右上の Genie Code に聞く
 # MAGIC 4. 最後のステップ6で、Genie Code にノートブックを1本作ってもらう
 # MAGIC
@@ -59,11 +59,11 @@ print("Hello Databricks!")
 # MAGIC %md
 # MAGIC ## ステップ3: 可視化する
 # MAGIC
-# MAGIC 上のクエリ結果の表の上にある「+」ボタンをクリックし、「可視化」を選ぶと、コードを書かずにグラフを作れます。
+# MAGIC 上のクエリ結果の「テーブル」タブの右にある「+」ボタンをクリックし、「可視化」を選ぶと、コードを書かずにグラフを作れます。
 # MAGIC
 # MAGIC やってみましょう:
 # MAGIC
-# MAGIC 1. 上のSQLセルの結果テーブルで「+」→「可視化」をクリック
+# MAGIC 1. 上のSQLセルの結果で、「テーブル」タブの右の「+」→「可視化」をクリック
 # MAGIC 2. 棒グラフを選び、X軸に `o_orderpriority`、Y軸に件数を設定
 # MAGIC 3. 「保存」をクリック
 # MAGIC
